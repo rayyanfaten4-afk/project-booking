@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مناقشة المشاريع النهائية | جامعة الأقصى</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="container header-inner">
+      <div>
+        <h1>مناقشة المشاريع النهائية</h1>
+        <p>احجز موعد مناقشة مشروعك مع محاضر المساق</p>
+      </div>
+      <span class="badge-course">MIS - HTML/CSS/JS</span>
+    </div>
+  </header>
+
+  <main class="container main-card">
+    <nav class="stepper" aria-label="مراحل الحجز">
+      <button type="button" class="step active" data-step="1"><span>1</span> المساق</button>
+      <button type="button" class="step" data-step="2" disabled><span>2</span> المحاضر</button>
+      <button type="button" class="step" data-step="3" disabled><span>3</span> اليوم</button>
+      <button type="button" class="step" data-step="4" disabled><span>4</span> الموعد</button>
+    </nav>
+
+    <div id="globalAlert" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <!-- المرحلة 1: اختيار المساق -->
+    <section id="step-1" class="step-panel active">
+      <div class="panel-head">
+        <h2>اختر المساق</h2>
+        <p>المساقات المتاحة لمناقشة المشاريع النهائية</p>
+      </div>
+      <div id="coursesGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- المرحلة 2: اختيار المحاضر -->
+    <section id="step-2" class="step-panel">
+      <div class="panel-head">
+        <h2>اختر المحاضر</h2>
+        <p id="selectedCourseLabel"></p>
+      </div>
+      <div id="lecturersGrid" class="cards-grid"></div>
+      <div class="panel-actions">
+        <button type="button" class="btn btn-secondary" data-back="1">العودة إلى المساقات</button>
+      </div>
+    </section>
+
+    <!-- المرحلة 3: اختيار اليوم -->
+    <section id="step-3" class="step-panel">
+      <div class="panel-head">
+        <h2>اختر يوم المناقشة</h2>
+        <p id="selectedLecturerLabel"></p>
+      </div>
+      <div id="daysGrid" class="cards-grid"></div>
+      <div class="panel-actions">
+        <button type="button" class="btn btn-secondary" data-back="2">العودة إلى المحاضرين</button>
+      </div>
+    </section>
+
+    <!-- المرحلة 4: اختيار الفترة وتسجيل البيانات -->
+    <section id="step-4" class="step-panel">
+      <div class="panel-head">
+        <h2>اختر موعد المناقشة</h2>
+        <p id="selectedDayLabel"></p>
+      </div>
+
+      <div class="booking-layout">
+        <div class="slots-box">
+          <div class="slots-header">
+            <h3>الفترات الزمنية</h3>
+            <span id="slotDurationText"></span>
+          </div>
+
+          <div id="slotsContainer" class="slots-grid"></div>
+
+          <div class="legend">
+            <span><i class="dot available"></i> متاح</span>
+            <span><i class="dot booked"></i> محجوز</span>
+            <span><i class="dot selected"></i> مختار</span>
+            <span><i class="dot break-dot"></i> استراحة</span>
+          </div>
+        </div>
+
+        <aside class="form-box">
+          <div id="emptySlotNotice" class="empty-notice">
+            <p><strong>اختر فترة متاحة</strong></p>
+            <p>سيظهر نموذج تسجيل بيانات الطالب هنا.</p>
+          </div>
+
+          <form id="bookingForm" class="hidden" novalidate>
+            <h3>بيانات الطالب</h3>
+
+            <div class="selected-slot-summary">
+              <span>الموعد المختار:</span>
+              <strong id="chosenSlotText">—</strong>
+            </div>
+
+            <div class="field">
+              <label for="studentName">الاسم الكامل (إلزامي)</label>
+              <input
+                type="text"
+                id="studentName"
+                name="studentName"
+                required
+                minlength="3"
+                maxlength="100"
+                placeholder="أحمد محمد علي"
+              />
+              <small class="error-msg" data-error-for="studentName"></small>
+            </div>
+
+            <div class="field">
+              <label for="studentId">الرقم الجامعي (إلزامي)</label>
+              <input
+                type="text"
+                id="studentId"
+                name="studentId"
+                required
+                inputmode="numeric"
+                maxlength="8"
+                placeholder="20260001"
+              />
+              <small class="error-msg" data-error-for="studentId"></small>
+            </div>
+
+            <div class="field">
+              <label for="studentEmail">البريد الإلكتروني (إلزامي)</label>
+              <input
+                type="email"
+                id="studentEmail"
+                name="studentEmail"
+                required
+                maxlength="100"
+                placeholder="student@example.com"
+              />
+              <small class="error-msg" data-error-for="studentEmail"></small>
+            </div>
+
+            <div class="field">
+              <label for="projectTitle">عنوان المشروع (إلزامي)</label>
+              <input
+                type="text"
+                id="projectTitle"
+                name="projectTitle"
+                required
+                minlength="5"
+                maxlength="100"
+                placeholder="نظام إدارة المكتبة"
+              />
+              <small class="error-msg" data-error-for="projectTitle"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">تأكيد الحجز</button>
+          </form>
+        </aside>
+      </div>
+
+      <div class="panel-actions">
+        <button type="button" class="btn btn-secondary" data-back="3">العودة إلى الأيام</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    تطبيق تعليمي — البيانات محفوظة محلياً في هذا المتصفح فقط (localStorage).
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
